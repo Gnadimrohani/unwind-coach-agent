@@ -16,6 +16,8 @@ build/
 .env
 .env.local
 unwind_coach/.env
+.adk/
+**/.adk/
 data/*.db
 data/*.db-journal
 data/*.db-wal

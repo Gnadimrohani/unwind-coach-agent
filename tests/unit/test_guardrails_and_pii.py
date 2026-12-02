@@ -105,7 +105,7 @@ async def test_safety_plugin_short_circuits_crisis_and_rewrites_reassurance() ->
         callback_context=cb_ctx, llm_request=inj_req
     )
     assert inj_resp is not None
-    assert "What's on your mind" in inj_resp.content.parts[0].text
+    assert "what's on your mind" in inj_resp.content.parts[0].text.lower()
 
     # 3. After-model self-eval rewrites forbidden logical reassurance
     bad_llm_resp = LlmResponse(

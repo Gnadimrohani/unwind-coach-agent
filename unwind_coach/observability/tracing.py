@@ -51,6 +51,13 @@ def configure_tracing(
     """
     global _TRACING_CONFIGURED
 
+    current = trace.get_tracer_provider()
+    if isinstance(current, TracerProvider):
+        if exporter is not None:
+            current.add_span_processor(SimpleSpanProcessor(exporter))
+        _TRACING_CONFIGURED = True
+        return current
+
     resource = Resource.create(
         {
             "service.name": SERVICE_NAME,
@@ -82,9 +89,11 @@ def configure_tracing(
                     project_id=os.getenv("GOOGLE_CLOUD_PROJECT")
                 )
                 provider.add_span_processor(BatchSpanProcessor(cloud_exporter))
-            except Exception:
-                # Fall back silently if GCP credentials are unavailable locally.
-                pass
+            except Exception as exc:
+                # Fall back cleanly if GCP credentials are unavailable locally.
+                import logging
+
+                logging.getLogger(__name__).debug("Cloud Trace exporter skipped: %s", exc)
 
         if use_console:
             provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))

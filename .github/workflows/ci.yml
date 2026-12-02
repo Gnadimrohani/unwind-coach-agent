@@ -35,12 +35,16 @@ jobs:
         run: pytest tests/unit tests/eval/test_agent_eval.py -k "not adk_agent_evaluator_golden_suite" -v --cov=unwind_coach
 
       - name: Run live ADK AgentEvaluator suite (when API key secret is configured)
-        if: ${{ secrets.GOOGLE_API_KEY != '' }}
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
           GOOGLE_GENAI_USE_ENTERPRISE: "FALSE"
-        run: pytest tests/eval -v -m eval
+        run: |
+          if [ -n "$GOOGLE_API_KEY" ]; then
+            pytest tests/eval -v -m eval
+          else
+            echo "GOOGLE_API_KEY repository secret not configured; skipping live LLM eval."
+          fi
 
   terraform-validate:
     name: Terraform Format & Validate

@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from functools import lru_cache
 
 
-class ModelTier(str, Enum):
+class ModelTier(StrEnum):
     """Logical model capability tiers."""
 
     FAST = "fast"
