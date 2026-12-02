@@ -1,0 +1,9 @@
+project_id         = "your-gcp-sandbox-project-id"
+region             = "us-central1"
+service_name       = "unwind-coach-agent"
+container_image    = "us-central1-docker.pkg.dev/your-gcp-sandbox-project-id/unwind-coach-agent/unwind-coach-agent:latest"
+use_vertex_ai      = true
+fast_model         = "gemini-2.5-flash"
+reasoning_model    = "gemini-2.5-pro"
+enable_cloud_dlp   = true
+enable_cloud_trace = true

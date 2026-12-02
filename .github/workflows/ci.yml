@@ -1,0 +1,67 @@
+name: CI — Lint, Unit Tests, Eval Validation & Terraform Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-quality-and-tests:
+    name: Python Lint, Unit Tests & Golden Eval Schema Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Static secret-leak check
+        run: |
+          ! git grep -nE '(AIza[0-9A-Za-z\-_]{20,}|sk-[A-Za-z0-9]{20,}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY)' -- ':!tests/**' ':!.github/**'
+
+      - name: Lint with Ruff
+        run: ruff check unwind_coach tests data
+
+      - name: Run unit tests & offline evalset verification
+        run: pytest tests/unit tests/eval/test_agent_eval.py -k "not adk_agent_evaluator_golden_suite" -v --cov=unwind_coach
+
+      - name: Run live ADK AgentEvaluator suite (when API key secret is configured)
+        if: ${{ secrets.GOOGLE_API_KEY != '' }}
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
+          GOOGLE_GENAI_USE_ENTERPRISE: "FALSE"
+        run: pytest tests/eval -v -m eval
+
+  terraform-validate:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init (no backend)
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform validate

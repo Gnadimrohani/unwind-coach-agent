@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Local secrets & runtime databases
+.env
+.env.local
+unwind_coach/.env
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/bbo_vector_index.json
+*.sqlite
+*.sqlite3
+
+# Terraform state & local plans
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+terraform/.terraform.lock.hcl
+!terraform/terraform.tfvars.example
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+*.log

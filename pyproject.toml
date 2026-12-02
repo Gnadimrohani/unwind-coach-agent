@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unwind-coach-agent"
+version = "1.0.0"
+description = "Multi-agent mindfulness & habit-loop coaching system built with Google ADK, inspired by Unwinding Anxiety and curiosity-first coaching."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Nadim Rohani" }
+]
+dependencies = [
+  "google-adk>=1.22.0,<3.0.0",
+  "google-genai>=1.40.0",
+  "pydantic>=2.10.0,<3.0.0",
+  "pydantic-settings>=2.6.0",
+  "structlog>=24.4.0",
+  "opentelemetry-api>=1.28.0",
+  "opentelemetry-sdk>=1.28.0",
+  "opentelemetry-exporter-gcp-trace>=1.8.0",
+  "google-cloud-secret-manager>=2.21.0",
+  "google-cloud-dlp>=3.25.0",
+  "google-cloud-logging>=3.11.0",
+  "sqlalchemy>=2.0.35",
+  "aiosqlite>=0.20.0",
+  "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+]
+gcp = [
+  "google-cloud-aiplatform[adk,agent_engines]>=1.112.0",
+  "google-cloud-discoveryengine>=0.13.0",
+  "pg8000>=1.31.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["unwind_coach"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+  "integration: live model or external GCP integration tests (requires API key or ADC)",
+  "eval: ADK AgentEvaluator golden dataset tests",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N"]
+ignore = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "B017"]
