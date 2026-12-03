@@ -25,12 +25,12 @@ Under acute stress or anxiety, the primitive survival brain takes the logical pr
 ```mermaid
 flowchart TD
     User["User (adk web / CLI / Cloud Run)"] --> Plugin["SafetyAndObservabilityPlugin (ADK BasePlugin)<br/>• Crisis Short-Circuit & Prompt-Injection Block<br/>• Anti-Reassurance & Clinical Self-Eval<br/>• PII-Redacted Intent vs. Outcome JSON Logs<br/>• OpenTelemetry Distributed Tracing"]
-    Plugin --> Coord["unwind_coach_coordinator<br/>(gemini-2.5-flash · Curiosity-First Router)"]
+    Plugin --> Coord["unwind_coach_coordinator<br/>(gemini-3.5-flash · Curiosity-First Router)"]
 
-    Coord --> G1["first_gear_mapper_agent<br/>(gemini-2.5-flash)<br/>Maps Trigger → Behavior → Reward"]
-    Coord --> G2["second_gear_disenchantment_agent<br/>(gemini-2.5-pro)<br/>Somatic Inquiry + HITL Reward Update"]
-    Coord --> G3["third_gear_rain_agent<br/>(gemini-2.5-flash)<br/>RAIN, Mental Noting & BBO Vector Search"]
-    Coord --> Seq["longitudinal_reflection_pipeline (SequentialAgent)<br/>longitudinal_pattern_analyst (gemini-2.5-pro)<br/>→ anti_reassurance_refiner_loop (LoopAgent)"]
+    Coord --> G1["first_gear_mapper_agent<br/>(gemini-3.5-flash)<br/>Maps Trigger → Behavior → Reward"]
+    Coord --> G2["second_gear_disenchantment_agent<br/>(gemini-3.1-pro-preview)<br/>Somatic Inquiry + HITL Reward Update"]
+    Coord --> G3["third_gear_rain_agent<br/>(gemini-3.5-flash)<br/>RAIN, Mental Noting & BBO Vector Search"]
+    Coord --> Seq["longitudinal_reflection_pipeline (SequentialAgent)<br/>longitudinal_pattern_analyst (gemini-3.1-pro-preview)<br/>→ anti_reassurance_refiner_loop (LoopAgent)"]
 
     G1 --> DB[("Persistent SQLite / Cloud SQL<br/>+ ADK DatabaseSessionService")]
     G2 --> HITL{"HITL Confirmation Gate<br/>(request_confirmation)"}
@@ -56,7 +56,7 @@ flowchart TD
 | | Persistent Session State | ADK `DatabaseSessionService` / `VertexAiSessionService` in [`unwind_coach/memory/session_service.py`](unwind_coach/memory/session_service.py) & [`unwind_coach/runner.py`](unwind_coach/runner.py), plus persistent SQLite repo ([`db.py`](unwind_coach/memory/db.py)) & Vector Store / Vertex AI Search bridge ([`vector_store.py`](unwind_coach/memory/vector_store.py)) |
 | | Async Memory Operations | Non-blocking `asyncio.create_task` memory extraction triggered from `after_run_callback` in [`unwind_coach/memory/async_consolidator.py`](unwind_coach/memory/async_consolidator.py) |
 | **3. Orchestration & Logic** | Multi-Agent Patterns | Coordinator/Router + 3 Specialist Gear Agents + `SequentialAgent` + `LoopAgent` self-evaluation refiner in [`unwind_coach/agent.py`](unwind_coach/agent.py) |
-| | Strategic Model Routing | `ModelRouter` in [`unwind_coach/config/models.py`](unwind_coach/config/models.py) routing triage/First Gear/RAIN/critic to `gemini-2.5-flash` and Second Gear disenchantment & pattern synthesis to `gemini-2.5-pro` |
+| | Strategic Model Routing | `ModelRouter` in [`unwind_coach/config/models.py`](unwind_coach/config/models.py) routing triage/First Gear/RAIN/critic to `gemini-3.5-flash` and Second Gear disenchantment & pattern synthesis to `gemini-3.1-pro-preview` |
 | | Guardrails & Policy Plugins | `SafetyAndObservabilityPlugin(BasePlugin)` in [`unwind_coach/guardrails/safety_plugin.py`](unwind_coach/guardrails/safety_plugin.py): deterministic crisis helpline short-circuit, prompt-injection block, Model Armor hook, and anti-reassurance / clinical self-eval |
 | | Human-in-the-Loop Hooks | `ResumabilityConfig(is_resumable=True)` + `tool_context.request_confirmation(...)` stops in `record_somatic_disenchantment_check`, `export_therapist_progress_brief`, and `delete_user_coaching_history` |
 | **4. Observability & Tracing** | Structured JSON Logging | `structlog` JSON renderer with OTel trace injection and zero `print()` statements in [`unwind_coach/observability/logging.py`](unwind_coach/observability/logging.py) |

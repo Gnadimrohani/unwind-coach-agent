@@ -13,7 +13,7 @@ authors = [
   { name = "Nadim Rohani" }
 ]
 dependencies = [
-  "google-adk>=1.22.0,<3.0.0",
+  "google-adk[db]>=1.22.0,<3.0.0",
   "google-genai>=1.40.0",
   "pydantic>=2.10.0,<3.0.0",
   "pydantic-settings>=2.6.0",

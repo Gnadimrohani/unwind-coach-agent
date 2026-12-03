@@ -21,28 +21,28 @@ from unwind_coach.observability.tracing import configure_tracing, traced_span
 
 def test_strategic_model_routing_flash_vs_pro() -> None:
     router = ModelRouter(
-        fast_model="gemini-2.5-flash",
-        reasoning_model="gemini-2.5-pro",
+        fast_model="gemini-3.5-flash",
+        reasoning_model="gemini-3.1-pro-preview",
     )
     assert router.select_tier("coordinator_triage") == ModelTier.FAST
-    assert router.select_model("first_gear_mapping") == "gemini-2.5-flash"
-    assert router.select_model("third_gear_rain_bbo") == "gemini-2.5-flash"
+    assert router.select_model("first_gear_mapping") == "gemini-3.5-flash"
+    assert router.select_model("third_gear_rain_bbo") == "gemini-3.5-flash"
 
     assert router.select_tier("second_gear_disenchantment") == ModelTier.REASONING
-    assert router.select_model("second_gear_disenchantment") == "gemini-2.5-pro"
-    assert router.select_model("longitudinal_pattern_synthesis") == "gemini-2.5-pro"
+    assert router.select_model("second_gear_disenchantment") == "gemini-3.1-pro-preview"
+    assert router.select_model("longitudinal_pattern_synthesis") == "gemini-3.1-pro-preview"
 
     assert (
         router.select_for_turn_complexity(
             user_message="Where do I feel this?", active_gear="second_gear"
         )
-        == "gemini-2.5-pro"
+        == "gemini-3.1-pro-preview"
     )
     assert (
         router.select_for_turn_complexity(
             user_message="Hi, let's map a quick trigger", active_gear="first_gear"
         )
-        == "gemini-2.5-flash"
+        == "gemini-3.5-flash"
     )
 
 

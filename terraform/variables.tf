@@ -30,13 +30,13 @@ variable "use_vertex_ai" {
 variable "fast_model" {
   description = "Gemini model for fast routing, First Gear mapping, and RAIN guidance."
   type        = string
-  default     = "gemini-2.5-flash"
+  default     = "gemini-3.5-flash"
 }
 
 variable "reasoning_model" {
   description = "Gemini model for Second Gear disenchantment and longitudinal reflection."
   type        = string
-  default     = "gemini-2.5-pro"
+  default     = "gemini-3.1-pro-preview"
 }
 
 variable "enable_cloud_dlp" {

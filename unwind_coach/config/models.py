@@ -40,18 +40,18 @@ class ModelRouter:
 
     Attributes:
         fast_model: Model identifier for high-speed routing, structured tool
-            calls, and acute RAIN coaching turns (default: ``gemini-2.5-flash``).
+            calls, and acute RAIN coaching turns (default: ``gemini-3.5-flash``).
         reasoning_model: Model identifier for nuanced somatic disenchantment
             coaching and cross-session pattern analysis (default:
-            ``gemini-2.5-pro``).
+            ``gemini-3.1-pro-preview``).
         task_routing: Explicit mapping from logical task name to ``ModelTier``.
     """
 
     fast_model: str = field(
-        default_factory=lambda: os.getenv("UNWIND_FAST_MODEL", "gemini-2.5-flash")
+        default_factory=lambda: os.getenv("UNWIND_FAST_MODEL", "gemini-3.5-flash")
     )
     reasoning_model: str = field(
-        default_factory=lambda: os.getenv("UNWIND_REASONING_MODEL", "gemini-2.5-pro")
+        default_factory=lambda: os.getenv("UNWIND_REASONING_MODEL", "gemini-3.1-pro-preview")
     )
     task_routing: dict[str, ModelTier] = field(
         default_factory=lambda: dict(DEFAULT_TASK_ROUTING)
